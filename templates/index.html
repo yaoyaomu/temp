@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线抽签 🎋</title>
+    <style>
+        body {
+            font-family: "PingFang SC", sans-serif;
+            background: #f9f7f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #d35400;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+        #result {
+            font-size: 28px;
+            font-weight: bold;
+            color: #c0392b;
+            margin: 20px 0;
+            min-height: 40px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 20px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #d35400;
+        }
+        .note {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎋 在线抽签</h1>
+    <div id="result">点击下方抽签</div>
+    <button onclick="drawLottery()">抽一支签</button>
+    <p class="note">分享给好友一起试试运气！</p>
+
+    <script>
+        async function drawLottery() {
+            const btn = document.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = '抽签中...';
+
+            try {
+                const res = await fetch('/draw');
+                const data = await res.json();
+                document.getElementById('result').textContent = data.fortune;
+            } catch (e) {
+                document.getElementById('result').textContent = '抽签失败，请重试';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '再抽一次';
+            }
+        }
+    </script>
+</body>
+</html>
